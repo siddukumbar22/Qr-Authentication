@@ -1,0 +1,15 @@
+{
+  "name": "eqr-otp-authentication",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "E-QR & OTP Authentication — Dual-Layer Identity Verification Platform",
+  "scripts": {
+    "dev": "node scripts/run-local.mjs",
+    "start": "node scripts/run-local.mjs --prod",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "seed": "npm --prefix backend run seed",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+  }
+}

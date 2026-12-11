@@ -8,7 +8,7 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const STORAGE_KEY = 'aegisqr_theme';
+const STORAGE_KEY = 'eqr_otp_theme';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 

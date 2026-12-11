@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: aegisqr-postgres
+    container_name: eqr-otp-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -21,14 +21,16 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: aegisqr-backend
+    container_name: eqr-otp-backend
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
     environment:
+      APP_NAME: ${APP_NAME:-E-QR & OTP Authentication}
       APP_ENV: ${APP_ENV:-development}
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-qr_auth_db}
+      PORT: 8000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-qr_auth_db}
       SECRET_KEY: ${SECRET_KEY:-dev-only-change-this-secret-key-before-production-32bytes}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
@@ -36,7 +38,7 @@ services:
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USERNAME: ${SMTP_USERNAME:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-no-reply@aegisqr.local}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-no-reply@eqr-otp-auth.local}
       EMAIL_DEV_MODE: ${EMAIL_DEV_MODE:-true}
     ports:
       - "8000:8000"
@@ -47,7 +49,7 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
-    container_name: aegisqr-frontend
+    container_name: eqr-otp-frontend
     restart: unless-stopped
     depends_on:
       - backend

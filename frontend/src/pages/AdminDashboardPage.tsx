@@ -191,7 +191,7 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
             <div className="glass-panel p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Expired QR Challenges</p>
-              <p className="mt-2 text-3xl font-bold text-amber-600 dark:text-amber-400">{stats.expired_qr_challenges}</p>
+              <p className="mt-2 text-3xl font-bold text-apricot-500 dark:text-apricot-300">{stats.expired_qr_challenges}</p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">120s TTL lapsed</p>
             </div>
             <div className="glass-panel p-5">
@@ -204,7 +204,7 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="glass-panel p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-semibold text-slate-900 dark:text-white">Latest Authentication Events</h2>
-              <Activity className="h-4 w-4 text-electric-600 dark:text-electric-400" />
+              <Activity className="h-4 w-4 text-apricot-500 dark:text-apricot-300" />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
@@ -528,7 +528,7 @@ export const AdminDashboardPage: React.FC = () => {
                 {qrs.map((q) => (
                   <tr key={q.id}>
                     <td className="py-3 pr-4 text-slate-900 dark:text-white">{q.user_email}</td>
-                    <td className="py-3 pr-4 font-mono text-xs text-electric-600 dark:text-electric-400">{q.challenge_ref_prefix}</td>
+                    <td className="py-3 pr-4 font-mono text-xs text-apricot-500 dark:text-apricot-300">{q.challenge_ref_prefix}</td>
                     <td className="py-3 pr-4">
                       <StatusBadge status={q.status} />
                     </td>

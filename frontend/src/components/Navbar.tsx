@@ -19,17 +19,19 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-slate-800/80 dark:bg-navy-950/85">
+    <header className="sticky top-0 z-40 border-b border-apricot-200/80 bg-white/85 backdrop-blur-xl dark:border-blue-800/60 dark:bg-navy-950/85">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600 to-blue-500 shadow-lg shadow-electric-600/30">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600 via-blue-500 to-apricot-400 shadow-lg shadow-blue-600/25 transition-transform duration-200 group-hover:scale-105">
             <ShieldCheck className="h-5 w-5 text-white" />
-            <QrCode className="absolute -bottom-1 -right-1 h-4 w-4 rounded bg-white p-0.5 text-electric-600 border border-electric-500/40 dark:bg-navy-950 dark:text-electric-400" />
+            <QrCode className="absolute -bottom-1 -right-1 h-4 w-4 rounded bg-white p-0.5 text-apricot-500 border border-apricot-300/60 dark:bg-navy-950 dark:text-apricot-300" />
           </div>
           <div>
-            <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">AegisQR</span>
-            <span className="block text-[10px] font-medium uppercase tracking-widest text-electric-600 dark:text-electric-400">
-              QR &amp; OTP Auth
+            <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+              E-QR &amp; OTP Authentication
+            </span>
+            <span className="block text-[10px] font-semibold uppercase tracking-widest bg-gradient-to-r from-electric-600 to-apricot-500 bg-clip-text text-transparent dark:from-electric-400 dark:to-apricot-300">
+              Dual-Layer Security
             </span>
           </div>
         </Link>
@@ -56,7 +58,7 @@ export const Navbar: React.FC = () => {
           )}
           <Link
             to="/scanner"
-            className="text-sm font-medium text-electric-600 transition-colors hover:text-electric-500 dark:text-electric-400 dark:hover:text-blue-300"
+            className="text-sm font-semibold text-apricot-500 transition-colors hover:text-electric-600 dark:text-apricot-300 dark:hover:text-electric-300"
           >
             QR Scanner
           </Link>
@@ -97,14 +99,14 @@ export const Navbar: React.FC = () => {
       </div>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-navy-900 md:hidden">
+        <div className="border-t border-apricot-200/80 bg-white px-4 py-4 dark:border-blue-800/60 dark:bg-navy-900 md:hidden">
           <div className="flex flex-col gap-3">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-navy-800"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-apricot-50 dark:text-slate-200 dark:hover:bg-navy-800"
               >
                 {item.label}
               </a>
@@ -112,11 +114,11 @@ export const Navbar: React.FC = () => {
             <Link
               to="/scanner"
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-electric-600 hover:bg-slate-100 dark:text-electric-400 dark:hover:bg-navy-800"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-apricot-500 hover:bg-apricot-50 dark:text-apricot-300 dark:hover:bg-navy-800"
             >
               QR Scanner
             </Link>
-            <div className="mt-2 flex flex-col gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <div className="mt-2 flex flex-col gap-2 border-t border-apricot-200/70 pt-3 dark:border-blue-800/60">
               {user ? (
                 <Link
                   to={user.role === 'admin' ? '/admin/dashboard' : '/dashboard'}

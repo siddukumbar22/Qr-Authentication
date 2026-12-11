@@ -79,7 +79,7 @@ export const OtpInputGroup: React.FC<OtpInputGroupProps> = ({ value, onChange, d
           onKeyDown={(e) => handleKeyDown(index, e)}
           onPaste={handlePaste}
           aria-label={`OTP digit ${index + 1}`}
-          className="h-12 w-11 sm:h-14 sm:w-12 rounded-xl border border-slate-300 bg-white text-center font-mono text-xl font-bold text-slate-900 transition-all focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/30 disabled:opacity-50 dark:border-slate-700 dark:bg-navy-950 dark:text-white"
+          className="h-12 w-11 sm:h-14 sm:w-12 rounded-xl border border-blue-200 bg-white text-center font-mono text-xl font-bold text-slate-900 transition-all focus:border-apricot-400 focus:outline-none focus:ring-2 focus:ring-apricot-400/35 disabled:opacity-50 dark:border-blue-800/80 dark:bg-navy-950 dark:text-white dark:focus:border-apricot-300"
         />
       ))}
     </div>

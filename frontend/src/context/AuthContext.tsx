@@ -27,7 +27,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
   const [pendingChallenge, setPendingChallenge] = useState<PendingChallengeState | null>(() => {
     try {
-      const saved = localStorage.getItem('aegisqr_pending_challenge');
+      const saved = localStorage.getItem('eqr_otp_pending_challenge');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -38,10 +38,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setPendingChallenge(state);
     try {
       if (state) {
-        localStorage.setItem('aegisqr_pending_challenge', JSON.stringify(state));
+        localStorage.setItem('eqr_otp_pending_challenge', JSON.stringify(state));
       } else {
-        localStorage.removeItem('aegisqr_pending_challenge');
-        localStorage.removeItem('aegisqr_active_qr');
+        localStorage.removeItem('eqr_otp_pending_challenge');
+        localStorage.removeItem('eqr_otp_active_qr');
       }
     } catch {
       // Ignore storage errors

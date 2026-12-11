@@ -60,7 +60,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
             otpRemainingSeconds: statusRes.otp_remaining_seconds,
             resendCooldownSeconds: statusRes.resend_cooldown_seconds,
           });
-          localStorage.removeItem('aegisqr_active_qr');
+          localStorage.removeItem('eqr_otp_active_qr');
           navigate('/verify-otp');
           return true;
         }
@@ -75,7 +75,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
   // Restore active QR challenge if user refreshed or returned from /scanner in same browser
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('aegisqr_active_qr');
+      const raw = localStorage.getItem('eqr_otp_active_qr');
       if (!raw) return;
       const saved = JSON.parse(raw) as {
         qrData: QRGenerateResponse;
@@ -96,7 +96,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
               otpRemainingSeconds: statusRes.otp_remaining_seconds,
               resendCooldownSeconds: statusRes.resend_cooldown_seconds,
             });
-            localStorage.removeItem('aegisqr_active_qr');
+            localStorage.removeItem('eqr_otp_active_qr');
             navigate('/verify-otp');
           } else if (statusRes.status === 'pending' && statusRes.remaining_seconds > 0) {
             setMaskedEmail(saved.maskedEmail);
@@ -105,14 +105,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
             setSecondsLeft(statusRes.remaining_seconds);
             setStep('qr');
           } else {
-            localStorage.removeItem('aegisqr_active_qr');
+            localStorage.removeItem('eqr_otp_active_qr');
           }
         })
         .catch(() => {
-          localStorage.removeItem('aegisqr_active_qr');
+          localStorage.removeItem('eqr_otp_active_qr');
         });
     } catch {
-      localStorage.removeItem('aegisqr_active_qr');
+      localStorage.removeItem('eqr_otp_active_qr');
     }
   }, [navigate, portal, setPendingChallenge, setSecondsLeft]);
 
@@ -130,7 +130,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
       setStep('qr');
       try {
         localStorage.setItem(
-          'aegisqr_active_qr',
+          'eqr_otp_active_qr',
           JSON.stringify({ qrData: qr, maskedEmail: loginRes.masked_email, portal }),
         );
       } catch {
@@ -152,7 +152,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
       setQrStatus(qr.status);
       setSecondsLeft(qr.expires_in_seconds);
       try {
-        localStorage.setItem('aegisqr_active_qr', JSON.stringify({ qrData: qr, maskedEmail, portal }));
+        localStorage.setItem('eqr_otp_active_qr', JSON.stringify({ qrData: qr, maskedEmail, portal }));
       } catch {
         // Ignore storage errors
       }
@@ -183,7 +183,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
 
     let bc: BroadcastChannel | null = null;
     if (typeof BroadcastChannel !== 'undefined') {
-      bc = new BroadcastChannel('aegisqr_auth');
+      bc = new BroadcastChannel('eqr_otp_auth');
       bc.onmessage = (ev) => {
         if (ev.data?.type === 'QR_CONFIRMED') {
           void checkChallengeAndAdvance(cid, maskedEmail);
@@ -203,7 +203,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
     if (!qrData?.qr_image_base64) return;
     const link = document.createElement('a');
     link.href = qrData.qr_image_base64;
-    link.download = `aegisqr-challenge-${qrData.challenge_id.slice(0, 8)}.png`;
+    link.download = `eqr-otp-challenge-${qrData.challenge_id.slice(0, 8)}.png`;
     link.click();
   };
 
@@ -211,20 +211,27 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
 
   return (
     <PublicLayout>
-      <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-        <div className="glass-panel p-6 sm:p-10">
-          <div className="mb-6 flex items-center justify-between">
+      <div className="relative mx-auto max-w-xl px-4 py-12 sm:px-6">
+        {/* Animated ambient light-orange & blue orbs */}
+        <div className="pointer-events-none absolute -left-10 top-6 -z-10 h-48 w-48 rounded-full bg-apricot-300/35 blur-3xl animate-float-orb dark:bg-apricot-400/15" />
+        <div className="pointer-events-none absolute -right-10 bottom-6 -z-10 h-56 w-56 rounded-full bg-electric-400/30 blur-3xl animate-float-orb-reverse dark:bg-electric-500/20" />
+
+        <div className="glass-panel relative overflow-hidden p-6 sm:p-10 animate-auth-card">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-electric-600 via-apricot-400 to-electric-500 animate-gradient-flow" />
+
+          <div className="mb-6 flex items-center justify-between animate-auth-field" style={{ animationDelay: '40ms' }}>
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-600/10 border border-electric-500/25 dark:bg-electric-600/20 dark:border-electric-500/30">
+              <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600/15 to-apricot-300/35 border border-apricot-300/70 dark:from-electric-600/25 dark:to-apricot-400/20 dark:border-apricot-300/35">
+                <span className="pointer-events-none absolute inset-0 rounded-xl border border-apricot-400/40 animate-pulse-ring" />
                 {isAdmin ? (
-                  <ShieldCheck className="h-5 w-5 text-electric-600 dark:text-electric-400" />
+                  <ShieldCheck className="h-5 w-5 text-electric-600 dark:text-apricot-300" />
                 ) : (
-                  <Lock className="h-5 w-5 text-electric-600 dark:text-electric-400" />
+                  <Lock className="h-5 w-5 text-electric-600 dark:text-apricot-300" />
                 )}
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-                  {isAdmin ? 'Administrator Sign In' : 'Sign In to AegisQR'}
+                  {isAdmin ? 'Administrator Sign In' : 'Sign In to E-QR & OTP Authentication'}
                 </h1>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
                   {step === 'credentials'
@@ -236,7 +243,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
           </div>
 
           {prefilledEmail && step === 'credentials' && (
-            <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+            <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 animate-auth-field dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span>
                 {passwordResetSuccess
@@ -247,7 +254,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
           )}
 
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200">
+            <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 animate-shake-alert dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
               <span>{error}</span>
             </div>
@@ -255,7 +262,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
 
           {step === 'credentials' ? (
             <form onSubmit={handleCredentialsSubmit} className="space-y-4">
-              <div>
+              <div className="animate-auth-field" style={{ animationDelay: '90ms' }}>
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   Registered Email Address
                 </label>
@@ -269,7 +276,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                 />
               </div>
 
-              <div>
+              <div className="animate-auth-field" style={{ animationDelay: '150ms' }}>
                 <div className="mb-1.5 flex items-center justify-between">
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Password
@@ -277,7 +284,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                   <Link
                     to="/forgot-password"
                     state={{ email, portal }}
-                    className="text-xs font-semibold text-electric-600 transition-colors hover:text-electric-500 dark:text-electric-400 dark:hover:text-blue-300"
+                    className="text-xs font-semibold text-apricot-500 transition-colors hover:text-electric-600 dark:text-apricot-300 dark:hover:text-blue-300"
                   >
                     Forgot password?
                   </Link>
@@ -294,7 +301,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                   <button
                     type="button"
                     onClick={() => setShowPassword((p) => !p)}
-                    className="absolute right-3 top-2.5 text-slate-400 transition-colors hover:text-slate-700 dark:hover:text-slate-200"
+                    className="absolute right-3 top-2.5 text-slate-400 transition-colors hover:text-apricot-500 dark:hover:text-apricot-300"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
@@ -303,12 +310,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                 </div>
               </div>
 
-              <button type="submit" disabled={loading} className="btn-primary w-full py-3 mt-2">
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <QrCode className="h-4 w-4" />}
-                {loading ? 'Verifying & Generating QR...' : 'Login & Generate QR Challenge'}
-              </button>
+              <div className="animate-auth-field pt-1" style={{ animationDelay: '210ms' }}>
+                <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <QrCode className="h-4 w-4" />}
+                  {loading ? 'Verifying & Generating QR...' : 'Login & Generate QR Challenge'}
+                </button>
+              </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              <div
+                className="mt-6 flex items-center justify-between border-t border-apricot-200/70 pt-4 text-xs text-slate-500 animate-auth-field dark:border-blue-800/60 dark:text-slate-400"
+                style={{ animationDelay: '260ms' }}
+              >
                 {isAdmin ? (
                   <Link to="/login" className="transition-colors hover:text-slate-900 dark:hover:text-white">
                     &larr; Standard User Login
@@ -317,11 +329,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                   <>
                     <span>
                       New here?{' '}
-                      <Link to="/register" className="font-semibold text-electric-600 hover:text-electric-500 dark:text-electric-400 dark:hover:text-blue-300">
+                      <Link to="/register" className="font-semibold text-electric-600 hover:text-apricot-500 dark:text-electric-400 dark:hover:text-apricot-300">
                         Create account
                       </Link>
                     </span>
-                    <Link to="/admin/login" className="transition-colors hover:text-slate-900 dark:hover:text-white">
+                    <Link to="/admin/login" className="transition-colors hover:text-apricot-500 dark:hover:text-apricot-300">
                       Admin Portal &rarr;
                     </Link>
                   </>
@@ -329,15 +341,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
               </div>
             </form>
           ) : (
-            <div className="space-y-6">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-6 text-center dark:border-slate-800 dark:bg-navy-950/70">
-                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-electric-500/30 bg-electric-600/10 px-3 py-1 text-xs font-semibold text-electric-700 dark:bg-electric-600/15 dark:text-blue-300">
-                  <Clock className="h-3.5 w-3.5" />
+            <div className="space-y-6 animate-qr-reveal">
+              <div className="rounded-2xl border border-apricot-200/80 bg-gradient-to-b from-apricot-50/70 to-blue-50/60 p-6 text-center dark:border-blue-800/70 dark:from-navy-950/80 dark:to-navy-900/70">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-apricot-300/70 bg-gradient-to-r from-electric-600/10 to-apricot-300/25 px-3 py-1 text-xs font-semibold text-electric-700 dark:border-apricot-300/30 dark:from-electric-600/20 dark:to-apricot-400/15 dark:text-apricot-200">
+                  <Clock className="h-3.5 w-3.5 text-apricot-500 dark:text-apricot-300" />
                   <span>{isExpired || qrStatus === 'expired' ? 'Challenge Expired' : `Expires in ${formatted}`}</span>
                 </div>
 
                 {qrData?.qr_image_base64 && (
-                  <div className="mx-auto my-3 inline-block rounded-2xl border border-slate-200 bg-white p-3 shadow-lg dark:border-transparent">
+                  <div className="relative mx-auto my-3 inline-block overflow-hidden rounded-2xl border border-apricot-200 bg-white p-3 shadow-lg dark:border-blue-700/40">
                     <img
                       src={qrData.qr_image_base64}
                       alt="Authentication QR Challenge"
@@ -345,6 +357,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                         isExpired || qrStatus === 'expired' ? 'opacity-25 grayscale' : ''
                       }`}
                     />
+                    {!(isExpired || qrStatus === 'expired') && (
+                      <div className="pointer-events-none absolute inset-x-3 h-0.5 bg-gradient-to-r from-electric-500 via-apricot-400 to-electric-500 shadow-[0_0_10px_rgba(251,146,60,0.85)] animate-qr-beam" />
+                    )}
                   </div>
                 )}
 
@@ -381,10 +396,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-xs leading-relaxed text-slate-600 dark:border-slate-800/80 dark:bg-navy-900/60 dark:text-slate-300">
+              <div className="rounded-xl border border-blue-200/80 bg-blue-50/70 p-4 text-xs leading-relaxed text-slate-600 dark:border-blue-800/70 dark:bg-navy-900/60 dark:text-slate-300">
                 <p className="font-semibold text-slate-900 dark:text-white">Cross-Device Instructions:</p>
                 <p className="mt-1 text-slate-600 dark:text-slate-400">
-                  Open <span className="font-mono text-electric-600 dark:text-electric-400">/scanner</span> on your phone or in a second browser
+                  Open <span className="font-mono text-apricot-500 dark:text-apricot-300">/scanner</span> on your phone or in a second browser
                   window, scan this QR code (or upload the downloaded QR PNG), and confirm. Once verified, this page
                   automatically advances to email OTP verification for <span className="font-medium text-slate-900 dark:text-slate-200">{maskedEmail}</span>.
                 </p>
@@ -392,13 +407,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ portal = 'user' }) => {
 
               <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                 <span className="flex items-center gap-2">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-electric-600 dark:text-electric-400" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-apricot-500 dark:text-apricot-300" />
                   Waiting for QR confirmation ({secondsLeft}s remaining)...
                 </span>
                 <button
                   type="button"
                   onClick={() => {
-                    localStorage.removeItem('aegisqr_active_qr');
+                    localStorage.removeItem('eqr_otp_active_qr');
                     setStep('credentials');
                     setQrData(null);
                   }}

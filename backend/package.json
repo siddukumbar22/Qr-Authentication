@@ -1,0 +1,30 @@
+{
+  "name": "eqr-otp-auth-backend",
+  "version": "1.0.0",
+  "description": "E-QR & OTP Authentication Node.js Express REST API Backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/authFlow.test.js",
+    "seed": "node src/scripts/seed.js",
+    "test:smtp": "node src/scripts/testSmtp.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

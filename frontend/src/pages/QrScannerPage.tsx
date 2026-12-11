@@ -66,14 +66,14 @@ export const QrScannerPage: React.FC = () => {
       setMessage(res.message);
 
       if (typeof BroadcastChannel !== 'undefined') {
-        const bc = new BroadcastChannel('aegisqr_auth');
+        const bc = new BroadcastChannel('eqr_otp_auth');
         bc.postMessage({ type: 'QR_CONFIRMED' });
         bc.close();
       }
       try {
         const hasQrOrPending =
-          Boolean(localStorage.getItem('aegisqr_active_qr')) ||
-          Boolean(localStorage.getItem('aegisqr_pending_challenge'));
+          Boolean(localStorage.getItem('eqr_otp_active_qr')) ||
+          Boolean(localStorage.getItem('eqr_otp_pending_challenge'));
         setHasSameBrowserTx(hasQrOrPending);
       } catch {
         setHasSameBrowserTx(false);
@@ -164,8 +164,8 @@ export const QrScannerPage: React.FC = () => {
 
   const handleContinueToOtp = async () => {
     try {
-      // 1. If the primary login tab already moved to Step 3 and saved aegisqr_pending_challenge, use it directly
-      const existingPendingRaw = localStorage.getItem('aegisqr_pending_challenge');
+      // 1. If the primary login tab already moved to Step 3 and saved eqr_otp_pending_challenge, use it directly
+      const existingPendingRaw = localStorage.getItem('eqr_otp_pending_challenge');
       if (existingPendingRaw) {
         const existingPending = JSON.parse(existingPendingRaw);
         if (existingPending?.challengeId) {
@@ -175,8 +175,8 @@ export const QrScannerPage: React.FC = () => {
         }
       }
 
-      // 2. Otherwise query qrStatus using aegisqr_active_qr and transition to Step 3
-      const raw = localStorage.getItem('aegisqr_active_qr');
+      // 2. Otherwise query qrStatus using eqr_otp_active_qr and transition to Step 3
+      const raw = localStorage.getItem('eqr_otp_active_qr');
       if (!raw) {
         setScanState('error');
         setMessage('Pending login session not found in this browser. Please switch to your primary login window.');
@@ -197,7 +197,7 @@ export const QrScannerPage: React.FC = () => {
           otpRemainingSeconds: statusRes.otp_remaining_seconds,
           resendCooldownSeconds: statusRes.resend_cooldown_seconds,
         });
-        localStorage.removeItem('aegisqr_active_qr');
+        localStorage.removeItem('eqr_otp_active_qr');
         navigate('/verify-otp');
         return;
       }
@@ -219,8 +219,8 @@ export const QrScannerPage: React.FC = () => {
         <div className="glass-panel p-6 sm:p-10">
           <div className="mb-6 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-600/10 border border-electric-500/25 dark:bg-electric-600/20 dark:border-electric-500/30">
-                <QrCode className="h-5 w-5 text-electric-600 dark:text-electric-400" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600/15 to-apricot-300/30 border border-apricot-300/70 dark:from-electric-600/20 dark:to-apricot-400/20 dark:border-apricot-300/30">
+                <QrCode className="h-5 w-5 text-electric-600 dark:text-apricot-300" />
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Authorised QR Scanner</h1>
@@ -233,13 +233,13 @@ export const QrScannerPage: React.FC = () => {
           </div>
 
           {/* Camera Viewport */}
-          <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-800 dark:bg-navy-950">
+          <div className="relative overflow-hidden rounded-2xl border border-apricot-200/80 bg-apricot-50/60 p-4 dark:border-blue-800/70 dark:bg-navy-950">
             <div id="qr-reader-container" className="mx-auto min-h-[260px] w-full max-w-md overflow-hidden rounded-xl" />
             <div id="qr-file-decoder" className="sr-only" />
 
             {scanState === 'idle' && (
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-slate-100/95 p-6 text-center dark:bg-navy-950/90">
-                <Camera className="h-12 w-12 text-electric-600 opacity-85 dark:text-electric-400" />
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-apricot-50/90 p-6 text-center dark:bg-navy-950/90">
+                <Camera className="h-12 w-12 text-apricot-500 opacity-90 dark:text-apricot-300" />
                 <p className="mt-3 text-sm font-medium text-slate-800 dark:text-slate-200">Camera Preview Ready</p>
                 <p className="mt-1 max-w-xs text-xs text-slate-500 dark:text-slate-400">
                   Click &ldquo;Start Camera Scanner&rdquo; to request permission and scan the login QR code.
@@ -248,7 +248,7 @@ export const QrScannerPage: React.FC = () => {
             )}
 
             {scanState === 'scanning' && (
-              <div className="pointer-events-none absolute inset-x-12 top-6 h-0.5 bg-electric-500/90 shadow-[0_0_12px_#60a5fa] animate-scanline dark:bg-electric-400/80" />
+              <div className="pointer-events-none absolute inset-x-12 top-6 h-0.5 bg-gradient-to-r from-electric-500 via-apricot-400 to-electric-500 shadow-[0_0_12px_#fb923c] animate-scanline" />
             )}
 
             {scanState === 'verifying' && (

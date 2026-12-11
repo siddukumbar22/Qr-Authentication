@@ -235,9 +235,9 @@ export const UserDashboardPage: React.FC = () => {
             </div>
 
             <div className="glass-panel p-6">
-              <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold text-slate-900 dark:text-white">Recent Authentication Activity</h2>
-                <Activity className="h-4 w-4 text-electric-600 dark:text-electric-400" />
+                <Activity className="h-4 w-4 text-apricot-500 dark:text-apricot-300" />
               </div>
               <div className="mt-4 space-y-2.5">
                 {history.slice(0, 5).map((item) => (
@@ -463,7 +463,7 @@ export const UserDashboardPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-semibold text-slate-900 dark:text-white">{dev.ip_address || 'Unknown IP'}</span>
                     {dev.is_current && (
-                      <span className="rounded-full bg-electric-600/10 px-2 py-0.5 text-[11px] font-semibold text-electric-700 border border-electric-500/30 dark:bg-electric-600/20 dark:text-blue-300">
+                      <span className="rounded-full bg-gradient-to-r from-electric-600/15 to-apricot-300/30 px-2 py-0.5 text-[11px] font-semibold text-electric-700 border border-apricot-300/60 dark:from-electric-600/20 dark:to-apricot-400/20 dark:text-apricot-200 dark:border-apricot-300/30">
                         Current Session
                       </span>
                     )}

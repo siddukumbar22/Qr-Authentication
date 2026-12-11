@@ -62,7 +62,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
         : Array.isArray(detail)
           ? detail.map((d: { msg?: string }) => d.msg).filter(Boolean).join(' ')
           : res.status >= 500
-            ? 'Server error or backend unavailable. Please check the FastAPI server logs.'
+            ? 'Server error or backend unavailable. Please check the backend server logs.'
             : 'Request failed. Please try again.';
     throw new ApiError(msg, res.status);
   }

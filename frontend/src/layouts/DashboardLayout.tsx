@@ -40,13 +40,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     <div className="flex h-full flex-col justify-between p-4">
       <div>
         <Link to="/" className="mb-8 flex items-center gap-2.5 px-2 pt-1">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600 to-blue-500">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600 via-blue-500 to-apricot-400 shadow-md shadow-blue-600/25">
             <ShieldCheck className="h-5 w-5 text-white" />
-            <QrCode className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded bg-white p-0.5 text-electric-600 dark:bg-navy-950 dark:text-electric-400" />
+            <QrCode className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded bg-white p-0.5 text-apricot-500 dark:bg-navy-950 dark:text-apricot-300" />
           </div>
           <div>
-            <span className="text-base font-bold text-slate-900 dark:text-white">AegisQR</span>
-            <span className="block text-[10px] uppercase tracking-widest text-electric-600 dark:text-electric-400">
+            <span className="text-sm font-bold leading-tight text-slate-900 dark:text-white">
+              E-QR &amp; OTP Authentication
+            </span>
+            <span className="block text-[10px] font-semibold uppercase tracking-widest text-apricot-500 dark:text-apricot-300">
               {user?.role === 'admin' ? 'Admin Console' : 'User Vault'}
             </span>
           </div>
@@ -65,11 +67,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 }}
                 className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                   active
-                    ? 'bg-electric-600/10 text-electric-700 border border-electric-500/30 shadow-sm dark:bg-electric-600/20 dark:text-white dark:border-electric-500/40'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-navy-800/70 dark:hover:text-slate-100'
+                    ? 'bg-gradient-to-r from-blue-500/15 to-apricot-300/25 text-electric-700 border border-apricot-300/70 shadow-sm dark:from-electric-600/25 dark:to-apricot-400/15 dark:text-white dark:border-apricot-300/40'
+                    : 'text-slate-600 hover:bg-apricot-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-navy-800/70 dark:hover:text-slate-100'
                 }`}
               >
-                <span className={active ? 'text-electric-600 dark:text-electric-400' : 'text-slate-500 dark:text-slate-400'}>
+                <span className={active ? 'text-apricot-500 dark:text-apricot-300' : 'text-slate-500 dark:text-slate-400'}>
                   {tab.icon}
                 </span>
                 <span>{tab.label}</span>
@@ -79,8 +81,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         </nav>
       </div>
 
-      <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
-        <div className="mb-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-navy-950/70">
+      <div className="border-t border-apricot-200/70 pt-4 dark:border-blue-800/60">
+        <div className="mb-3 rounded-xl border border-apricot-200/80 bg-apricot-50/70 p-3 dark:border-blue-800/70 dark:bg-navy-950/70">
           <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{user?.full_name}</p>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
         </div>
@@ -97,9 +99,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100">
+    <div className="flex min-h-screen bg-gradient-to-br from-apricot-50 via-white to-blue-50 text-slate-900 dark:bg-none dark:bg-navy-950 dark:text-slate-100">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200/80 bg-white/90 dark:border-slate-800/80 dark:bg-navy-900/90 lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-apricot-200/70 bg-white/90 dark:border-blue-800/60 dark:bg-navy-900/90 lg:block">
         {sidebarContent}
       </aside>
 
@@ -107,7 +109,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/50 backdrop-blur-sm dark:bg-black/60" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-10 w-68 max-w-xs border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-navy-900">
+          <aside className="relative z-10 w-68 max-w-xs border-r border-apricot-200 bg-white dark:border-blue-800 dark:bg-navy-900">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
@@ -123,7 +125,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-slate-200/80 bg-white/80 px-4 py-4 backdrop-blur-md dark:border-slate-800/80 dark:bg-navy-900/60 sm:px-8">
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-apricot-200/70 bg-white/80 px-4 py-4 backdrop-blur-md dark:border-blue-800/60 dark:bg-navy-900/60 sm:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

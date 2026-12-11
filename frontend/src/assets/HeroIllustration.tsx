@@ -4,17 +4,17 @@ export const HeroIllustration: React.FC = () => {
   return (
     <div className="relative mx-auto w-full max-w-lg select-none">
       {/* Ambient glow */}
-      <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-electric-600/25 via-blue-400/15 to-cyan-400/20 blur-3xl" />
+      <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-electric-600/25 via-blue-400/15 to-apricot-300/30 blur-3xl" />
 
       <div className="glass-panel relative overflow-hidden p-6 sm:p-8">
-        <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+        <div className="mb-4 flex items-center justify-between border-b border-apricot-200/70 pb-3 dark:border-blue-800/70">
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse dark:bg-emerald-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-apricot-400 animate-pulse dark:bg-apricot-300" />
             <span className="text-xs font-semibold uppercase tracking-wider text-electric-600 dark:text-electric-400">
               Dual-Layer Verification Live
             </span>
           </div>
-          <span className="rounded-full bg-electric-600/10 px-2.5 py-0.5 font-mono text-[11px] text-electric-700 border border-electric-500/30 dark:bg-electric-600/20 dark:text-blue-300">
+          <span className="rounded-full bg-apricot-100/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-apricot-500 border border-apricot-300/70 dark:bg-apricot-400/15 dark:text-apricot-300 dark:border-apricot-300/30">
             TLS 1.3 · Argon2id
           </span>
         </div>
@@ -27,12 +27,12 @@ export const HeroIllustration: React.FC = () => {
         >
           <defs>
             <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0c1631" />
-              <stop offset="100%" stopColor="#132247" />
+              <stop offset="0%" stopColor="#0a1530" />
+              <stop offset="100%" stopColor="#172e61" />
             </linearGradient>
-            <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#3b82f6" />
-              <stop offset="100%" stopColor="#1d4ed8" />
+              <stop offset="100%" stopColor="#fb923c" />
             </linearGradient>
           </defs>
 
@@ -78,14 +78,14 @@ export const HeroIllustration: React.FC = () => {
             <rect x="115" y="134" width="8" height="8" rx="1" />
           </g>
           {/* Scan beam */}
-          <rect x="83" y="126" width="120" height="3" fill="#3b82f6" opacity="0.85" />
-          <text x="143" y="214" textAnchor="middle" fill="#93c5fd" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="600">
+          <rect x="83" y="126" width="120" height="3" fill="#fb923c" opacity="0.9" />
+          <text x="143" y="214" textAnchor="middle" fill="#fdba74" fontSize="11" fontFamily="Inter, sans-serif" fontWeight="600">
             Challenge TTL: 120s
           </text>
 
           {/* Connector Line */}
-          <path d="M 268 135 C 296 135, 296 135, 322 135" stroke="#3b82f6" strokeWidth="2.5" strokeDasharray="5 5" fill="none" />
-          <circle cx="295" cy="135" r="5" fill="#60a5fa" />
+          <path d="M 268 135 C 296 135, 296 135, 322 135" stroke="#fb923c" strokeWidth="2.5" strokeDasharray="5 5" fill="none" />
+          <circle cx="295" cy="135" r="5" fill="#fdba74" />
 
           {/* Smartphone Scanner Card */}
           <rect x="322" y="36" width="136" height="252" rx="22" fill="url(#screenGrad)" stroke="#3b82f6" strokeWidth="2" />
@@ -120,7 +120,7 @@ export const HeroIllustration: React.FC = () => {
             ))}
           </g>
 
-          <rect x="342" y="236" width="96" height="26" rx="8" fill="#2563eb" />
+          <rect x="342" y="236" width="96" height="26" rx="8" fill="url(#shieldGrad)" />
           <text x="390" y="253" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700" fontFamily="Inter, sans-serif">
             Session Granted
           </text>

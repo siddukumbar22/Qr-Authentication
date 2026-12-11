@@ -151,11 +151,11 @@ export const ForgotPasswordPage: React.FC = () => {
       <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
         <div className="glass-panel p-6 sm:p-10">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-600/10 border border-electric-500/25 dark:bg-electric-600/20 dark:border-electric-500/30">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-electric-600/15 to-apricot-300/30 border border-apricot-300/70 dark:from-electric-600/20 dark:to-apricot-400/20 dark:border-apricot-300/30">
               {step === 'email' ? (
-                <Mail className="h-5 w-5 text-electric-600 dark:text-electric-400" />
+                <Mail className="h-5 w-5 text-electric-600 dark:text-apricot-300" />
               ) : step === 'otp' ? (
-                <KeyRound className="h-5 w-5 text-electric-600 dark:text-electric-400" />
+                <KeyRound className="h-5 w-5 text-apricot-500 dark:text-apricot-300" />
               ) : (
                 <Lock className="h-5 w-5 text-electric-600 dark:text-electric-400" />
               )}
@@ -209,9 +209,9 @@ export const ForgotPasswordPage: React.FC = () => {
 
           {step === 'otp' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs dark:border-slate-800 dark:bg-navy-950/70">
+              <div className="flex items-center justify-between rounded-xl border border-apricot-200/80 bg-apricot-50/70 px-4 py-3 text-xs dark:border-blue-800/70 dark:bg-navy-950/70">
                 <span className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                  <Clock className="h-4 w-4 text-electric-600 dark:text-electric-400" />
+                  <Clock className="h-4 w-4 text-apricot-500 dark:text-apricot-300" />
                   OTP Validity Window
                 </span>
                 <span className={`font-mono font-bold ${otpTimer.isExpired ? 'text-rose-600 dark:text-rose-400' : 'text-electric-600 dark:text-electric-400'}`}>
@@ -237,12 +237,12 @@ export const ForgotPasswordPage: React.FC = () => {
                 </button>
               </form>
 
-              <div className="flex items-center justify-between border-t border-slate-200 pt-4 text-xs dark:border-slate-800">
+              <div className="flex items-center justify-between border-t border-apricot-200/70 pt-4 text-xs dark:border-blue-800/60">
                 <button
                   type="button"
                   onClick={handleResendOtp}
                   disabled={resending || resendTimer.secondsLeft > 0}
-                  className="inline-flex items-center gap-1.5 font-semibold text-electric-600 hover:text-electric-500 disabled:cursor-not-allowed disabled:text-slate-400 dark:text-electric-400 dark:hover:text-blue-300 dark:disabled:text-slate-500"
+                  className="inline-flex items-center gap-1.5 font-semibold text-apricot-500 hover:text-electric-600 disabled:cursor-not-allowed disabled:text-slate-400 dark:text-apricot-300 dark:hover:text-blue-300 dark:disabled:text-slate-500"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${resending ? 'animate-spin' : ''}`} />
                   {resendTimer.secondsLeft > 0

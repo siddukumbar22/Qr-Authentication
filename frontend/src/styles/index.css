@@ -4,14 +4,16 @@
 
 @layer base {
   body {
-    background-color: #f8fafc;
+    background: linear-gradient(135deg, #fff8f1 0%, #f8fbff 55%, #eff6ff 100%);
     color: #0f172a;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     transition: background-color 350ms cubic-bezier(0.4, 0, 0.2, 1), color 350ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark body {
-    background-color: #040814;
+    background: radial-gradient(circle at 15% 15%, rgba(251, 146, 60, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.14), transparent 45%),
+      #060d1f;
     color: #f1f5f9;
   }
 }
@@ -27,34 +29,34 @@ html.theme-transitioning *::after {
 
 @layer components {
   .glass-panel {
-    @apply bg-white/85 dark:bg-navy-900/75 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/80 shadow-lg shadow-slate-900/[0.04] dark:shadow-card rounded-2xl;
+    @apply bg-white/85 dark:bg-navy-900/75 backdrop-blur-xl border border-apricot-200/80 dark:border-blue-800/50 shadow-lg shadow-blue-900/[0.06] dark:shadow-card rounded-2xl;
   }
   .glass-card-light {
-    @apply bg-white/95 text-slate-900 border border-slate-200/80 shadow-card rounded-2xl;
+    @apply bg-white/95 text-slate-900 border border-apricot-200/80 shadow-card rounded-2xl;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-electric-600 to-blue-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-electric-600/25 transition-all duration-200 hover:from-electric-500 hover:to-blue-400 focus:outline-none focus:ring-2 focus:ring-electric-400 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-navy-950 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-electric-600 via-blue-500 to-apricot-400 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:from-electric-500 hover:via-sky-500 hover:to-apricot-300 hover:shadow-xl hover:shadow-apricot-400/25 active:translate-y-0 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-apricot-300 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-navy-950 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white/90 dark:bg-navy-800/80 px-5 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-100 transition-all duration-200 hover:border-electric-500/60 hover:bg-slate-100 dark:hover:bg-navy-700/80 focus:outline-none focus:ring-2 focus:ring-electric-500 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200/90 dark:border-blue-800/70 bg-apricot-50/80 dark:bg-navy-800/80 px-5 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100 transition-all duration-200 hover:border-apricot-400/80 hover:bg-apricot-100/70 dark:hover:border-apricot-300/60 dark:hover:bg-navy-700/80 focus:outline-none focus:ring-2 focus:ring-electric-400 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .input-field {
-    @apply w-full rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white dark:bg-navy-950/80 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/25;
+    @apply w-full rounded-xl border border-blue-200/90 dark:border-blue-800/70 bg-white/95 dark:bg-navy-950/85 px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-all duration-200 focus:border-apricot-400 dark:focus:border-apricot-300 focus:outline-none focus:ring-2 focus:ring-electric-500/25 dark:focus:ring-apricot-400/25;
   }
 }
 
-/* Custom subtle grid background for cybersecurity aesthetic */
+/* Dual light-orange & blue subtle grid background */
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 146, 60, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .dark .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(253, 186, 116, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -69,4 +71,163 @@ html.theme-transitioning *::after {
 
 .animate-scanline {
   animation: scanline 2.4s ease-in-out infinite;
+}
+
+/* Auth Page Animations (Login & Register) */
+@keyframes authCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authFieldSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatOrbReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 16px, 0) scale(1.08);
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes qrReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes qrScanBeam {
+  0%, 100% {
+    top: 8%;
+    opacity: 0.75;
+  }
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
+}
+
+@keyframes shakeAlert {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.animate-auth-card {
+  animation: authCardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-auth-field {
+  animation: authFieldSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-orb {
+  animation: floatOrb 9s ease-in-out infinite;
+}
+
+.animate-float-orb-reverse {
+  animation: floatOrbReverse 11s ease-in-out infinite;
+}
+
+.animate-gradient-flow {
+  background-size: 200% 200%;
+  animation: gradientFlow 5s ease infinite;
+}
+
+.animate-qr-reveal {
+  animation: qrReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-qr-beam {
+  animation: qrScanBeam 2.6s ease-in-out infinite;
+}
+
+.animate-shake-alert {
+  animation: shakeAlert 0.4s ease-in-out both;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-auth-card,
+  .animate-auth-field,
+  .animate-float-orb,
+  .animate-float-orb-reverse,
+  .animate-gradient-flow,
+  .animate-qr-reveal,
+  .animate-qr-beam,
+  .animate-shake-alert,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
 }
